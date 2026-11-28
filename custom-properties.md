@@ -42,7 +42,7 @@ In the above example, our background-color property would have a value of black 
 
 ## Scope
 
-Just like JavaScript variables, custom properties also have `scope`. That's why you will notice how we declared the custom properties and use it at the same selector.
+Just like JavaScript variables, custom properties also have `scope`. That's why you will notice how we declared the custom properties and use it at the same selector. If you declare a variable on a specific selector, only that selector can use it.
 
 ## `:root` selector
 

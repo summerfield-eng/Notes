@@ -1,0 +1,20 @@
+fieldset {
+  position: relative;
+  border-radius: 10px;
+  border: 2px solid lightcoral;
+}
+
+legend {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background-color: lightblue;
+}
+
+input {
+  border: 1px solid lightsalmon;
+  border-radius: 5px;
+}
+
+input::after {
+}

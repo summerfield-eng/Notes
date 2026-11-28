@@ -385,3 +385,134 @@ function setTheme() {
 
 document.querySelector(".theme-toggle").addEventListener("click", setTheme);
 ```
+
+## `[[Prototype]]`
+
+All objects in JavaScript cab be linked to another object which is called their prototype(also know as its <span style="color: oklch(52.5% 0.223 3.958)">[[Prototype]]</span>). If a property or method is not found on the object itself, JavaScript looks for it in the <span style="color: oklch(52.5% 0.223 3.958)">[[Prototype]]</span>.
+
+```js
+function Book(title, author, numOfPages, haveRead){
+  this.title = title;
+  this.author = author;
+  this.numOfPages = numOfPages;
+  this.haveRead = haveRead;
+  this.info = function(){
+    return `${this.title} by ${this.author}, ${numOfPages} pages, ${this.haveRead}`
+  }
+}
+
+const hobbit = new Book("The Hobbit", "J.R.R Tolkien", "295","not read yet")
+
+console.log(hobbit.info())
+
+console.log(Book.prototype) // prints {}
+console.log{Object.getPrototypeOf(hobbit)}// prints {}
+
+Object.getPrototypeOf(hobbit) === Book.prototype; // returns true
+```
+
+### 1. All objects in JavaScript have a [[Prototype]]
+
+- You can check the object’s `[[Prototype]]` by using the `Object.getPrototypeOf()` function on the object, like `Object.getPrototypeOf(hobbit)`.
+- `Object.getPrototypeOf(hobbit)` will return the object at the `.prototype` property of the `Book` constructor (i.e. `Book.prototype`).
+
+### 2. The [[Prototype]] is another object
+
+- The value of the `Book.prototype` contains an object.
+- A reference to `Book.prototype` is stored in every instance of a `Book` object as its [[Prototype]].
+- Hence, `true` is returned when you get `Book1`’s `[[Prototype]]` and check for referential equality against the object at `Book.prototype`.
+
+### 3. …that the original object inherits from, and has access to all of its [[Prototype]]’s methods and properties
+
+-So, any properties or methods defined on `Book.prototype` will be available to the created Book objects!
+
+```js
+Book.prototype.readMe = function () {
+  console.log("Hello, please take time to read me!");
+};
+
+hobbit.readMe(); // logs "Hello, please take time to read me!"
+```
+
+> 📝 `.__proto__`  
+> In some docs or codebases, you may see `.__proto__` being used on an object to get or set its [[Prototype]] instead of using `Object.getPrototypeOf()` or `Object.setPrototypeOf()`. This is due to historical reasons; `.__proto__` is a non-standard and deprecated approach, so it is not recommended to use it to access an object’s [[Prototype]].
+
+> 📝 Object.getPrototypeOf() vs .prototype
+> A common cause of confusion comes from dealing with the .prototype property of constructor functions.
+> `.prototype` is a property of functions that determines what a new object instance’s `[[Prototype]]` will be set to when the function is called with `new`. `.prototype` is not for accessing an object’s [[Prototype]] - that’s what Object.getPrototypeOf() is for.
+
+![prototype](image.png)
+
+### [Why do we need Prototypes](https://www.theodinproject.com/lessons/node-path-javascript-object-constructors#prototypal-inheritance)
+
+1. **Save memory**: If each book gets its own `info` function, 1,000 books means 1,000 function objects. If `info` is on `Book.prototype`, there is one shared function that all the books can find through their prototype links.
+
+2. **Reuse behavior**: Every book can call `info()` without having its own copy. JavaScript looks for `info` on the book first, then follows its prototype link to find it.
+
+#### Notes
+
+The Book is an object, so it also inherits from the `Object.prototype`. `Object.prototype` has many methods and functions. Some are below
+
+- `.valueOf()`
+
+  ```js
+  console.log(hobbit.valueOf());
+
+  Book {
+    title: 'The Hobbit',
+    author: 'J.R.R Tolkien',
+    numOfPages: '295',
+    haveRead: 'not read yet',
+    info: [Function (anonymous)]
+  }
+  ```
+
+- `.hasOwnProperty()`
+  ```js
+  hobbit.hasOwnProperty("valueOf"); // false
+  Object.prototype.hasOwnProperty("valueOf"); // true
+  ```
+- `.getPrototypeOf("Book.prototype")`;
+
+  ```js
+  Object.getPrototypeOf(Book.prototype); // [object Object];
+  ```
+
+- `.setPrototypeOf()`
+
+  ```js
+  function Person(name) {
+    this.name = name;
+  }
+
+  Person.prototype.sayName = function () {
+    console.log(`Hello, I'm ${this.name}!`);
+  };
+
+  function Player(name, marker) {
+    this.name = name;
+    this.marker = marker;
+  }
+
+  Player.prototype.getMarker = function () {
+    console.log(`My marker is "${this.marker}"`);
+  };
+
+  Object.getPrototypeOf(Player.prototype); // returns Object.prototype
+
+  // Now make `Player` objects inherit from `Person`
+  Object.setPrototypeOf(Player.prototype, Person.prototype);
+  Object.getPrototypeOf(Player.prototype); // returns Person.prototype
+
+  const player1 = new Player("steve", "X");
+  const player2 = new Player("also steve", "O");
+
+  player1.sayName(); // Hello, I'm steve!
+  player2.sayName(); // Hello, I'm also steve!
+
+  player1.getMarker(); // My marker is "X"
+  player2.getMarker(); // My marker is "O"
+  ```
+
+  - From the code, we can see that we’ve defined a `Person` from whom a `Player` inherits properties and functions, and that the created `Player` objects are able to access both the `.sayName` and the `.getMarker` functions, in spite of them being defined on two separate `.prototype` objects! This is enabled by the use of the `Object.setPrototypeOf()` function. It takes two arguments - the first is the one which inherits and the second argument is the one which you want the first argument to inherit from. This ensures that the created `Player` objects are able to access the `.sayName` and `.getMarker` functions through their prototype chain.
+  - Though it seems to be an easy way to set up Prototypal Inheritance using `Object.setPrototypeOf()`, the prototype chain has to be set up using this function before creating any objects. Using `setPrototypeOf()` after objects have already been created can result in performance issues.

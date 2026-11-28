@@ -48,7 +48,7 @@
 6. `.slice()` - this is the same as splice but simplier syntax
    - **Syntax**:
      - `arr.slice([start], [end])`
-   - It **returns** a new array copying al the items from `start` to `end`(not including `end`). Both `start` and `end` can be negative. It is a `non-mutating` method, meaning it does not change the _original array_ but instead returns a new one.
+   - It **returns** a new array copying all the items from `start` to `end`(not including `end`). Both `start` and `end` can be negative. It is a `non-mutating` method, meaning it does not change the _original array_ but instead returns a new one.
    - `arr.slice()` without arguments can be use to copy the _original_ array if we want to make any changes and we do not want it to affect the _origina_ array.
 
      ```JavaScript
