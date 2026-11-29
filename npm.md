@@ -46,5 +46,109 @@ Your Name <email@example.com> (https://example.com)
 }
 ```
 
+### Creating a `package.json`
+
+To create a `package.json` file, go to your package and type `npm init` on the terminal.
+
+This will give prompts that you will answer. Life filling up a form.
+
+### npm tools
+
+#### Webpack
+
+**Webpack** is one of the most popular JavaScript bundlers. In the ES6 modules lesson, we learned what an entry point is, what a dependency graph is, and how to add an entry point file to HTML as a module script. With bundling, the same concepts of entry points and dependency graphs apply: we provide the bundler with an entry point. It then builds a dependency graph from that file, combines all relevant files together, and then outputs a single file with all the necessary code included.
+
+In order to use webpack, we need to install it first:
+
+`npm install webpack webpack-cli --save-dev`
+
+We would also want a Webpack configuration file, which will contain all the details we need for bundling, such as the entry point, the output destination, and anything like plugins and loaders.
+
+```json
+// webpack.config.js
+import path from "node:path";
+
+export default {
+  mode: "development",
+  entry: "./src/index.js",
+  output: {
+    filename: "main.js",
+    path: path.resolve(import.meta.dirname, "dist"),
+    clean: true,
+  },
+};
+```
+
+Below are the tools you can use in `webpack`
+
+1. `html-webpack-plugin`  
+   This is for handling HTML.  
+   `npm install --save-dev html-webpack-plugin`
+
+```json
+// webpack.config.js
+import path from "node:path";
+import HtmlWebpackPlugin from "html-webpack-plugin";
+
+export default {
+  mode: "development",
+  entry: "./src/index.js",
+  output: {
+    filename: "main.js",
+    path: path.resolve(import.meta.dirname, "dist"),
+    clean: true,
+  },
+  plugins: [
+    new HtmlWebpackPlugin({
+      template: "./src/template.html", // replace the location
+    }),
+  ],
+};
+
+```
+
+1. `style-loader css-loader`  
+    This is for handling css.  
+    `npm install --save-dev style-loader css-loader
+`
+
+```json
+// webpack.config.js
+import path from "node:path";
+import HtmlWebpackPlugin from "html-webpack-plugin";
+
+export default {
+  mode: "development",
+  entry: "./src/index.js",
+  output: {
+    filename: "main.js",
+    path: path.resolve(import.meta.dirname, "dist"),
+    clean: true,
+  },
+  plugins: [
+    new HtmlWebpackPlugin({
+      template: "./src/template.html",
+    }),
+  ],
+  module: {
+    rules: [
+      {
+        test: /\.css$/i,
+        use: ["style-loader", "css-loader"],
+      },
+    ],
+  },
+};
+```
+
+Import the styles to the entry point
+
+```js
+// src/index.js
+import "./styles.css";
+```
+
 ## Reference
-[Create a package.json](https://docs.npmjs.com/creating-a-package-json-file)
+
+[Create a package.json](https://docs.npmjs.com/creating-a-package-json-file)  
+[TOP: Webpack](https://www.theodinproject.com/lessons/javascript-webpack)
